@@ -108,9 +108,9 @@ function Hl({ text }) {
 const CSS = `
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap");
 .pf .hl{font-weight:600;color:var(--fg);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--accent) 26%,transparent) 0)}
-.pf{--bg:#fcfcfc;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#f3f3f2;--accent:#2f5bea;--accent-fg:#fff;--ph:#dfe6f5;
+.pf{--bg:#fcfcfc;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#f3f3f2;--accent:#2f5bea;--accent-fg:#fff;--ph:#dfe6f5;--grad-a:#2f5bea;--grad-b:#8b3fd9;--link:#2f5bea;
   min-height:100vh;background:var(--bg);color:var(--fg);font:400 16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.pf[data-theme="dark"]{--bg:#121212;--fg:#ececec;--muted:#9a9a9a;--line:#2a2a2a;--card:#1c1c1c;--accent:#7f9cff;--accent-fg:#101010;--ph:#222a3d}
+.pf[data-theme="dark"]{--bg:#121212;--fg:#ececec;--muted:#9a9a9a;--line:#2a2a2a;--card:#1c1c1c;--accent:#7f9cff;--accent-fg:#101010;--ph:#222a3d;--grad-a:#7f9cff;--grad-b:#c79bff;--link:#8fa8ff}
 .pf *{box-sizing:border-box}
 .pf a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
 .pf a:hover{text-decoration-color:currentColor}
@@ -119,20 +119,17 @@ const CSS = `
 .pf .intro{display:flex;align-items:center;gap:20px;margin-bottom:24px}
 .pf .avatar{flex:none;width:88px;height:88px;border-radius:50%;background:var(--ph);display:grid;place-items:center;font-weight:600;font-size:28px;color:var(--accent)}
 .pf .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;image-rendering:pixelated}
-.pf h1{font-size:18px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.pf h1{font-size:22px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--accent);width:fit-content;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .pf .role{color:var(--muted);font-size:18px;font-weight:500;line-height:1.3;margin:2px 0 0}
 .pf .bio{font-size:17px;line-height:1.75;color:var(--muted);max-width:none}
-.pf .bio a{color:var(--fg);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
-.pf .bio a:hover{border-bottom-color:var(--fg)}
+.pf .bio a{color:var(--link);font-weight:500;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--link) 30%,transparent);transition:border-color .2s}
+.pf .bio a:hover{border-bottom-color:var(--link)}
 .pf .bio em{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-size:1.08em;color:var(--fg)}
 .pf p{margin:0 0 16px;max-width:60ch}
 .pf .social{display:flex;gap:10px;list-style:none;padding:0;margin:28px 0 0}
 .pf .social a{color:var(--muted);display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:var(--card);transition:color .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .pf .social a:hover{color:var(--fg);transform:translateY(-3px)}
 .pf .social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pf .mail-inline{display:inline-flex;align-items:center;gap:6px;font-weight:500}
-.pf .mi{width:22px;height:22px;border-radius:50%;background:var(--card);display:inline-grid;place-items:center;color:var(--fg)}
-.pf .mi svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pf h2{font-size:15px;font-weight:600;margin:64px 0 12px}
 .pf .item{padding:18px 0;border-top:1px solid var(--line)}
 .pf .item:last-child{border-bottom:1px solid var(--line)}
@@ -190,13 +187,10 @@ export default function Portfolio() {
           automating manual work and making backend systems faster.
         </p>
         <p className="bio">
-          I currently work at Accenture. You can reach me via{" "}
-          <a className="mail-inline" href={`mailto:${PROFILE.email}`}>
-            <span className="mi" aria-hidden="true">
-              <svg viewBox="0 0 24 24">{ICONS.mail}</svg>
-            </span>
-            email
-          </a>.
+          I currently work at Accenture. You can find my code on{" "}
+          <a href="https://github.com/niranjanbhoi">GitHub</a> and my career on{" "}
+          <a href="https://linkedin.com/in/niranjanbhoi">LinkedIn</a>. If you would like to work
+          with me, <a href={`mailto:${PROFILE.email}`}>drop me an email</a>.
         </p>
         <ul className="social">
           {PROFILE.socials.map(s => (
